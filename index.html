@@ -1,438 +1,858 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050000">
-<title>EDEN | NIGHTMARE PROTOCOL</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#080000">
+<title>EDEN | کابوس دیجیتال</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&family=Orbitron:wght@500;700;900&display=swap');
 
-*{box-sizing:border-box;margin:0;padding:0}
-
-body{
- background:#030303;
- color:#ff2525;
- font-family:'Share Tech Mono',monospace;
- overflow:hidden;
- min-height:100vh;
+:root {
+ --red:#ff1010;
+ --darkred:#650000;
+ --green:#00ff91;
+ --bg:#050202;
 }
 
-#rain{
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
+}
+
+body {
+ background:var(--bg);
+ color:white;
+ font-family:'Vazirmatn',sans-serif;
+ min-height:100vh;
+ overflow:hidden;
+}
+
+#matrix {
  position:fixed;
  inset:0;
  width:100%;
  height:100%;
- opacity:.23;
- z-index:0;
+ opacity:.19;
+ pointer-events:none;
 }
 
-.overlay{
+.scanlines {
  position:fixed;
  inset:0;
- z-index:1;
+ z-index:10;
  pointer-events:none;
  background:repeating-linear-gradient(
  transparent 0px,
- rgba(255,0,0,.025) 2px,
+ rgba(255,0,0,.035) 2px,
  transparent 4px
  );
 }
 
-.screen{
- position:relative;
+.vignette {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
  z-index:2;
+ background:radial-gradient(transparent 30%,#000 120%);
+}
+
+#app {
+ position:relative;
+ z-index:3;
  min-height:100vh;
  display:flex;
- flex-direction:column;
  align-items:center;
  justify-content:center;
- padding:25px;
+ padding:20px;
+}
+
+.screen {
+ width:min(850px,100%);
  text-align:center;
 }
 
-.logo{
- font-family:Orbitron;
- font-size:clamp(55px,12vw,110px);
+.logo {
+ font-family:Orbitron,sans-serif;
+ font-size:clamp(65px,15vw,125px);
  font-weight:900;
- letter-spacing:15px;
- color:#ff1717;
- text-shadow:0 0 20px red,0 0 70px #700;
- animation:glitch 2s infinite;
+ letter-spacing:12px;
+ color:#ff1515;
+ text-shadow:0 0 15px red,0 0 55px #700;
+ animation:glitch 3s infinite;
 }
 
-@keyframes glitch{
- 0%,90%,100%{transform:translate(0)}
- 92%{transform:translate(-4px,2px)}
- 94%{transform:translate(4px,-2px)}
- 96%{transform:translate(-2px,0)}
-}
-
-.subtitle{
- color:#a44;
- letter-spacing:5px;
+.subtitle {
  font-size:12px;
- margin-top:15px;
+ color:#a33;
+ letter-spacing:4px;
+ margin-top:12px;
 }
 
-#start{
- margin-top:55px;
- padding:20px 40px;
- background:#250000;
- color:#ff2929;
- border:1px solid red;
- font-family:Orbitron;
- letter-spacing:3px;
+.intro-text {
+ color:#777;
+ margin-top:35px;
+ line-height:2;
  font-size:14px;
+}
+
+button {
+ font-family:'Vazirmatn',sans-serif;
  cursor:pointer;
- box-shadow:0 0 30px #700;
- animation:pulse 1.5s infinite;
+ border:1px solid var(--red);
+ background:rgba(90,0,0,.3);
+ color:#ff3333;
+ padding:15px 28px;
+ font-size:14px;
+ transition:.3s;
 }
 
-@keyframes pulse{
- 50%{box-shadow:0 0 55px red}
+button:hover {
+ background:red;
+ color:white;
+ box-shadow:0 0 35px red;
 }
 
-#experience{
+#start {
+ margin-top:40px;
+ min-width:230px;
+ animation:buttonPulse 2s infinite;
+}
+
+@keyframes buttonPulse {
+ 50% {box-shadow:0 0 25px #800}
+}
+
+@keyframes glitch {
+ 0%,90%,100% {transform:translate(0)}
+ 92% {transform:translate(-4px,2px)}
+ 94% {transform:translate(4px,-2px)}
+ 96% {transform:translate(-2px,1px)}
+}
+
+#experience {
  display:none;
- width:min(100%,1000px);
- text-align:left;
+ text-align:right;
 }
 
-.warning{
- border:1px solid red;
- padding:20px;
- background:rgba(100,0,0,.15);
- box-shadow:0 0 30px #500;
- margin-bottom:20px;
-}
-
-.warning h2{
- font-family:Orbitron;
- font-size:clamp(20px,5vw,36px);
- color:red;
- animation:blink .6s infinite;
-}
-
-@keyframes blink{
- 50%{opacity:.3}
-}
-
-.status{
+.topbar {
  display:flex;
  justify-content:space-between;
- gap:10px;
- flex-wrap:wrap;
- color:#ff6262;
+ align-items:center;
+ border-bottom:1px solid #400;
+ padding:12px 0;
+ color:#ff3333;
  font-size:12px;
- margin:20px 0;
+ gap:10px;
 }
 
-#terminal{
- height:250px;
+.live {
+ color:red;
+ animation:blink 1s infinite;
+}
+
+@keyframes blink {
+ 50% {opacity:.25}
+}
+
+.warning {
+ border:1px solid #900;
+ background:rgba(90,0,0,.16);
+ padding:22px;
+ margin:25px 0;
+ box-shadow:0 0 30px #300;
+ text-align:center;
+}
+
+.warning h2 {
+ color:red;
+ font-size:clamp(22px,5vw,35px);
+ animation:blink .7s infinite;
+}
+
+#alertText {
+ color:#ff7777;
+ margin-top:12px;
+ font-size:14px;
+}
+
+.stats {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.stat {
+ border:1px solid #430000;
+ background:rgba(30,0,0,.5);
+ padding:12px;
+ text-align:center;
+}
+
+.stat small {
+ color:#955;
+ display:block;
+ font-size:11px;
+}
+
+.stat strong {
+ color:#f33;
+ font-family:Orbitron;
+ font-size:18px;
+ display:block;
+ margin-top:6px;
+}
+
+.terminal {
+ height:260px;
  overflow:hidden;
- border:1px solid #520000;
- background:rgba(10,0,0,.8);
+ background:rgba(5,0,0,.94);
+ border:1px solid #620000;
  padding:15px;
- font-size:13px;
- line-height:1.8;
- box-shadow:inset 0 0 30px #300;
+ box-shadow:inset 0 0 35px #240000;
 }
 
-.line{
- animation:appear .15s;
+.terminal-title {
+ display:flex;
+ justify-content:space-between;
+ color:#e33;
+ font-size:12px;
+ border-bottom:1px solid #400;
+ padding-bottom:12px;
+ margin-bottom:12px;
+}
+
+#output {
+ height:190px;
+ overflow-y:auto;
+ font-size:13px;
+ line-height:2;
+ scrollbar-width:thin;
+ scrollbar-color:#700 #100;
+}
+
+.line {
+ animation:appear .25s;
  overflow-wrap:anywhere;
 }
 
-@keyframes appear{
- from{opacity:0;transform:translateX(-8px)}
- to{opacity:1;transform:translateX(0)}
+.red {color:#ff2929}
+.green {color:#00ff91}
+.yellow {color:#ffcc55}
+.gray {color:#777}
+
+@keyframes appear {
+ from {opacity:0;transform:translateY(5px)}
+ to {opacity:1;transform:translateY(0)}
 }
 
-.red{color:#ff2424}
-.green{color:#00ff91}
-.yellow{color:#ffcc00}
-
-.progress{
- height:8px;
- background:#280000;
+.progress-area {
  margin-top:20px;
- overflow:hidden;
 }
 
-#bar{
+.progress-label {
+ display:flex;
+ justify-content:space-between;
+ color:#f44;
+ font-size:12px;
+ margin-bottom:8px;
+}
+
+.progress {
+ height:7px;
+ background:#260000;
+}
+
+#bar {
  width:0%;
  height:100%;
  background:red;
- box-shadow:0 0 20px red;
- transition:width .3s;
+ box-shadow:0 0 15px red;
+ transition:width .5s;
 }
 
-#percentage{
- text-align:right;
- margin-top:8px;
- color:red;
+.controls {
+ display:flex;
+ gap:10px;
+ justify-content:center;
+ margin-top:22px;
 }
 
-#final{
+.controls button {
+ flex:1;
+}
+
+#freeze {
  display:none;
  position:fixed;
  inset:0;
- z-index:5;
+ background:#000;
+ z-index:30;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+}
+
+#freeze h1 {
+ color:red;
+ font-size:30px;
+ font-family:Orbitron;
+ animation:blink .4s infinite;
+}
+
+#freeze p {
+ color:#888;
+ margin-top:20px;
+}
+
+#final {
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:40;
  background:#000;
  align-items:center;
  justify-content:center;
  flex-direction:column;
  text-align:center;
- padding:20px;
+ padding:25px;
 }
 
-#final h1{
- font-family:Orbitron;
- font-size:clamp(30px,8vw,70px);
+#final h1 {
  color:red;
- text-shadow:0 0 30px red;
+ font-family:Orbitron;
+ font-size:clamp(28px,8vw,65px);
+ text-shadow:0 0 35px red;
+ animation:glitch 2s infinite;
 }
 
-#final p{
- color:#888;
+#final p {
+ color:#aaa;
  margin-top:25px;
- letter-spacing:3px;
+ line-height:2.5;
 }
 
-#restart{
- margin-top:40px;
- background:transparent;
- border:1px solid red;
- color:red;
- padding:15px 30px;
- cursor:pointer;
- font-family:Orbitron;
+#restart {
+ margin-top:35px;
 }
 
-footer{
+body.shake {
+ animation:shake .15s 6;
+}
+
+@keyframes shake {
+ 0% {transform:translate(0)}
+ 25% {transform:translate(-5px,2px)}
+ 50% {transform:translate(5px,-2px)}
+ 75% {transform:translate(-3px,-2px)}
+ 100% {transform:translate(0)}
+}
+
+body.distort {
+ animation:distort .2s 4;
+}
+
+@keyframes distort {
+ 0% {filter:none}
+ 30% {filter:invert(1)}
+ 60% {filter:hue-rotate(120deg)}
+ 100% {filter:none}
+}
+
+footer {
  position:fixed;
- bottom:12px;
- left:0;
+ bottom:10px;
  width:100%;
  text-align:center;
+ color:#633;
  font-size:10px;
- color:#622;
- z-index:3;
+ z-index:11;
 }
 
-@media(max-width:600px){
- .logo{letter-spacing:8px}
- #terminal{height:230px;font-size:11px}
- .screen{padding:16px}
+@media(max-width:600px) {
+ #app {padding:14px}
+ .logo {letter-spacing:7px}
+ .subtitle {letter-spacing:2px}
+ .terminal {height:250px}
+ #output {font-size:12px}
+ .warning {padding:15px}
+ .stat {padding:8px 3px}
+ .stat strong {font-size:14px}
+ .controls button {padding:12px 8px;font-size:12px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+ }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="rain"></canvas>
-<div class="overlay"></div>
+<canvas id="matrix"></canvas>
+<div class="scanlines"></div>
+<div class="vignette"></div>
 
-<div class="screen">
+<div id="app">
 
- <div id="intro">
-  <div class="logo">EDEN</div>
-  <div class="subtitle">NIGHTMARE PROTOCOL / SYSTEM 09</div>
+<section class="screen">
 
-  <button id="start">ENTER THE SYSTEM</button>
+<div id="intro">
+
+ <div class="logo">EDEN</div>
+
+ <div class="subtitle">
+ پروتکل کابوس | هسته مرکزی شماره ۰۹
  </div>
 
- <div id="experience">
+ <div class="intro-text">
+ بعضی درها را نباید باز کرد.<br>
+ بعضی سیستم‌ها منتظر ورود تو هستند.
+ </div>
 
-  <div class="warning">
-   <h2>⚠ SYSTEM ALERT</h2>
-   <p id="alertText">INITIALIZING NIGHTMARE PROTOCOL...</p>
+ <button id="start">
+ ورود به سیستم
+ </button>
+
+</div>
+
+
+<div id="experience">
+
+ <div class="topbar">
+  <span>EDEN / هسته مرکزی</span>
+  <span class="live">● سیستم فعال</span>
+  <span id="clock">۰۰:۰۰</span>
+ </div>
+
+ <div class="warning">
+  <h2>⚠ هشدار بحرانی</h2>
+  <p id="alertText">در انتظار شروع پروتکل...</p>
+ </div>
+
+ <div class="stats">
+
+  <div class="stat">
+   <small>وضعیت سیستم</small>
+   <strong>فعال</strong>
   </div>
 
-  <div class="status">
-   <span>● SYSTEM: ACTIVE</span>
-   <span>● MODE: CINEMATIC</span>
-   <span id="timer">00:00</span>
+  <div class="stat">
+   <small>سطح هشدار</small>
+   <strong>بحرانی</strong>
   </div>
 
-  <div id="terminal"></div>
+  <div class="stat">
+   <small>پروتکل</small>
+   <strong>۰۹</strong>
+  </div>
+
+ </div>
+
+ <div class="terminal">
+
+  <div class="terminal-title">
+   <span>ترمینال مرکزی</span>
+   <span class="green">● متصل</span>
+  </div>
+
+  <div id="output"></div>
+
+ </div>
+
+ <div class="progress-area">
+
+  <div class="progress-label">
+   <span>پیشرفت سناریو</span>
+   <span id="percent">۰٪</span>
+  </div>
 
   <div class="progress">
    <div id="bar"></div>
   </div>
 
-  <div id="percentage">0%</div>
+ </div>
 
+ <div class="controls">
+  <button id="sound">🔊 صدا روشن</button>
+  <button id="skip">رد کردن مرحله</button>
  </div>
 
 </div>
 
-<div id="final">
- <h1>YOU HAVE ENTERED EDEN.</h1>
- <p>THE EXPERIENCE IS OVER.</p>
- <button id="restart">RESTART EXPERIENCE</button>
+</section>
+
 </div>
 
-<footer>EDEN SYSTEMS — FICTIONAL INTERACTIVE EXPERIENCE</footer>
+
+<div id="freeze">
+ <h1>سیگنال قطع شد</h1>
+ <p>در حال بازیابی محیط نمایشی...</p>
+</div>
+
+
+<div id="final">
+ <h1>تو وارد EDEN شدی.</h1>
+ <p>
+ این فقط یک تجربه بود.<br>
+ اما داستان EDEN هنوز تمام نشده است.
+ </p>
+ <button id="restart">شروع دوباره</button>
+</div>
+
+
+<footer>
+ EDEN — تجربه داستانی و شبیه‌سازی‌شده
+</footer>
+
 
 <script>
 
-// DIGITAL RAIN
+// MATRIX RAIN
 
-const canvas=document.getElementById("rain");
+const canvas=document.getElementById("matrix");
 const ctx=canvas.getContext("2d");
 
 let drops=[];
+let fontSize=15;
 
 function resize(){
  canvas.width=innerWidth;
  canvas.height=innerHeight;
- drops=Array(Math.floor(innerWidth/15)).fill(1);
+ drops=Array(Math.floor(canvas.width/fontSize)).fill(1);
 }
 
 window.addEventListener("resize",resize);
 resize();
 
-function rain(){
- ctx.fillStyle="rgba(0,0,0,.08)";
+function draw(){
+ ctx.fillStyle="rgba(0,0,0,.09)";
  ctx.fillRect(0,0,canvas.width,canvas.height);
+
  ctx.fillStyle="#ff1010";
- ctx.font="14px monospace";
+ ctx.font=fontSize+"px monospace";
 
  drops.forEach((y,i)=>{
-  ctx.fillText(Math.random()>.5?"1":"0",i*15,y*15);
-  if(y*15>canvas.height && Math.random()>.97)drops[i]=0;
+  ctx.fillText(Math.random()>.5?"1":"0",i*fontSize,y*fontSize);
+
+  if(y*fontSize>canvas.height && Math.random()>.975){
+   drops[i]=0;
+  }
+
   drops[i]++;
  });
 
- requestAnimationFrame(rain);
+ requestAnimationFrame(draw);
 }
 
-rain();
+draw();
 
 
-// SOUND
+// AUDIO ENGINE
 
-let audio;
+let audio=null;
+let sirenOsc=null;
+let sirenGain=null;
+let soundEnabled=true;
 
-function siren(){
- try{
+function initAudio(){
+ if(!audio){
   audio=new(window.AudioContext||window.webkitAudioContext)();
+ }
+ if(audio.state==="suspended"){
+  audio.resume();
+ }
+}
 
-  const oscillator=audio.createOscillator();
-  const gain=audio.createGain();
+function beep(freq=440,duration=.15,volume=.04){
+ if(!soundEnabled || !audio)return;
 
-  oscillator.type="sawtooth";
-  oscillator.frequency.value=440;
-  gain.gain.value=.045;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
 
-  oscillator.connect(gain);
-  gain.connect(audio.destination);
-  oscillator.start();
+ osc.frequency.value=freq;
+ osc.type="sine";
 
-  let up=true;
+ gain.gain.setValueAtTime(volume,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(
+  .001,audio.currentTime+duration
+ );
 
-  window.sirenInterval=setInterval(()=>{
-   oscillator.frequency.setTargetAtTime(
-    up?880:440,audio.currentTime,.3
-   );
-   up=!up;
-  },600);
+ osc.connect(gain);
+ gain.connect(audio.destination);
 
-  window.stopSiren=()=>{
-   clearInterval(window.sirenInterval);
-   gain.gain.setTargetAtTime(0,audio.currentTime,.1);
-   setTimeout(()=>oscillator.stop(),400);
-  };
+ osc.start();
+ osc.stop(audio.currentTime+duration);
+}
 
- }catch(e){}
+function startSiren(){
+ if(!soundEnabled || !audio || sirenOsc)return;
+
+ sirenOsc=audio.createOscillator();
+ sirenGain=audio.createGain();
+
+ sirenOsc.type="sawtooth";
+ sirenGain.gain.value=.025;
+
+ sirenOsc.connect(sirenGain);
+ sirenGain.connect(audio.destination);
+
+ sirenOsc.start();
+
+ let high=false;
+
+ window.sirenTimer=setInterval(()=>{
+  high=!high;
+  sirenOsc.frequency.setTargetAtTime(
+   high?650:380,
+   audio.currentTime,
+   .2
+  );
+ },650);
+}
+
+function stopSiren(){
+ clearInterval(window.sirenTimer);
+
+ if(sirenGain && audio){
+  sirenGain.gain.setTargetAtTime(
+   .001,audio.currentTime,.1
+  );
+ }
+
+ if(sirenOsc){
+  const old=sirenOsc;
+  setTimeout(()=>{
+   try{old.stop()}catch(e){}
+  },300);
+ }
+
+ sirenOsc=null;
+ sirenGain=null;
 }
 
 
 // TERMINAL
 
-const terminal=document.getElementById("terminal");
+const output=document.getElementById("output");
 
 const messages=[
- ["INITIALIZING EDEN CORE...","red"],
- ["LOADING NIGHTMARE PROTOCOL...","red"],
- ["ESTABLISHING SIMULATED CONNECTION...","yellow"],
- ["ENCRYPTION ENGINE: ACTIVE","green"],
- ["LOADING VIRTUAL ENVIRONMENT...","red"],
- ["ANALYZING SIMULATION PARAMETERS...","yellow"],
- ["ACCESS LAYER: DEMONSTRATION MODE","green"],
- ["GENERATING VIRTUAL NETWORK MAP...","red"],
- ["SECURITY VISUALIZATION: COMPLETE","green"],
- ["SYSTEM OVERRIDE SEQUENCE: SIMULATED","red"],
- ["WARNING: UNKNOWN SIGNAL DETECTED","red"],
- ["RECALIBRATING CORE...","yellow"],
- ["FINAL PROTOCOL INITIALIZED...","red"]
+ ["در حال راه‌اندازی هسته EDEN...","red"],
+ ["پروتکل کابوس بارگذاری شد.","red"],
+ ["محیط مجازی در حال آماده‌سازی است...","yellow"],
+ ["موتور رمزگذاری فعال شد.","green"],
+ ["در حال تحلیل محیط شبیه‌سازی...","yellow"],
+ ["یک سیگنال ناشناس شناسایی شد!","red"],
+ ["هشدار: اختلال در هسته نمایشی.","red"],
+ ["در حال بازسازی ارتباطات مجازی...","yellow"],
+ ["لایه امنیتی فعال شد.","green"],
+ ["پروتکل کنترل آغاز شد...","red"],
+ ["خطای ناشناخته در محیط نمایشی!","red"],
+ ["در حال بازیابی سیستم...","yellow"],
+ ["پروتکل نهایی آماده اجراست.","red"],
+ ["تمامی مراحل سناریو تکمیل شد.","green"]
 ];
+
+let index=0;
+let running=false;
+let stageTimer=null;
+let elapsed=0;
+let clockTimer=null;
 
 function addLine(text,color){
  const div=document.createElement("div");
  div.className="line "+color;
- div.textContent="> "+text;
- terminal.appendChild(div);
- terminal.scrollTop=terminal.scrollHeight;
+ div.textContent="› "+text;
+
+ output.appendChild(div);
+ output.scrollTop=output.scrollHeight;
+
+ if(output.children.length>35){
+  output.removeChild(output.firstChild);
+ }
 }
 
-let progress=0;
-let index=0;
-let started=false;
+function persianNumber(number){
+ return number.toLocaleString("fa-IR");
+}
 
-function runSequence(){
+function updateProgress(){
+ const value=Math.round(index/messages.length*100);
+
+ document.getElementById("bar").style.width=value+"%";
+ document.getElementById("percent").textContent=
+ persianNumber(value)+"٪";
+}
+
+
+// VISUAL EFFECTS
+
+function shake(){
+ document.body.classList.remove("shake");
+ void document.body.offsetWidth;
+ document.body.classList.add("shake");
+
+ setTimeout(()=>{
+  document.body.classList.remove("shake");
+ },1000);
+}
+
+function distort(){
+ document.body.classList.remove("distort");
+ void document.body.offsetWidth;
+ document.body.classList.add("distort");
+
+ setTimeout(()=>{
+  document.body.classList.remove("distort");
+ },1000);
+}
+
+function fakeFreeze(){
+ const screen=document.getElementById("freeze");
+ screen.style.display="flex";
+
+ beep(120,.5,.05);
+
+ setTimeout(()=>{
+  screen.style.display="none";
+  beep(600,.2,.04);
+ },1800);
+}
+
+
+// MAIN SEQUENCE
+
+function nextStage(){
+
+ if(!running)return;
 
  if(index>=messages.length){
-  setTimeout(()=>{
-   window.stopSiren?.();
-   document.getElementById("final").style.display="flex";
-  },1500);
+  finish();
   return;
  }
 
- addLine(messages[index][0],messages[index][1]);
+ const message=messages[index];
+
+ addLine(message[0],message[1]);
+
+ document.getElementById("alertText").textContent=
+ message[0];
+
+ beep(300+index*35,.12,.025);
 
  index++;
- progress=Math.min(100,Math.floor(index/messages.length*100));
 
- document.getElementById("bar").style.width=progress+"%";
- document.getElementById("percentage").textContent=progress+"%";
+ updateProgress();
 
- setTimeout(runSequence,900+Math.random()*700);
+ if(index===4){
+  shake();
+ }
+
+ if(index===7){
+  distort();
+ }
+
+ if(index===10){
+  fakeFreeze();
+ }
+
+ if(index===12){
+  shake();
+  startSiren();
+ }
+
+ stageTimer=setTimeout(nextStage,1600);
 }
 
 
-// START
+function finish(){
+ running=false;
 
-document.getElementById("start").addEventListener("click",async()=>{
- if(started)return;
- started=true;
+ clearTimeout(stageTimer);
+ stopSiren();
+
+ document.getElementById("alertText").textContent=
+ "سناریوی EDEN به پایان رسید.";
+
+ document.getElementById("final").style.display="flex";
+
+ beep(700,.5,.04);
+}
+
+
+// START BUTTON
+
+document.getElementById("start").addEventListener("click",()=>{
+ if(running)return;
+
+ initAudio();
 
  document.getElementById("intro").style.display="none";
  document.getElementById("experience").style.display="block";
 
- siren();
+ running=true;
 
- if(audio?.state==="suspended")await audio.resume();
+ addLine("به EDEN خوش آمدی.","green");
+ addLine("آماده‌سازی تجربه آغاز شد...","yellow");
 
  const startTime=Date.now();
 
- setInterval(()=>{
-  const seconds=Math.floor((Date.now()-startTime)/1000);
-  document.getElementById("timer").textContent=
-   "00:"+String(seconds).padStart(2,"0");
+ clockTimer=setInterval(()=>{
+  elapsed=Math.floor((Date.now()-startTime)/1000);
+
+  const minutes=Math.floor(elapsed/60);
+  const seconds=elapsed%60;
+
+  document.getElementById("clock").textContent=
+   persianNumber(minutes).padStart(2,"۰")+":"+
+   persianNumber(seconds).padStart(2,"۰");
  },1000);
 
- runSequence();
+ startSiren();
+
+ stageTimer=setTimeout(nextStage,1000);
+});
+
+
+// SOUND BUTTON
+
+document.getElementById("sound").addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+
+ document.getElementById("sound").textContent=
+ soundEnabled?"🔊 صدا روشن":"🔇 صدا خاموش";
+
+ if(!soundEnabled){
+  stopSiren();
+ }else{
+  initAudio();
+  startSiren();
+ }
+});
+
+
+// SKIP BUTTON
+
+document.getElementById("skip").addEventListener("click",()=>{
+ if(!running)return;
+
+ clearTimeout(stageTimer);
+ nextStage();
 });
 
 
 // RESTART
 
 document.getElementById("restart").addEventListener("click",()=>{
+ stopSiren();
+ clearInterval(clockTimer);
  location.reload();
 });
 
