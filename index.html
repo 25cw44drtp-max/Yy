@@ -2,50 +2,51 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDEN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EDEN Security</title>
 
 <style>
 * { box-sizing: border-box; }
 
 body {
     margin: 0;
+    min-height: 100vh;
     background: #050505;
     color: white;
     font-family: Tahoma, Arial, sans-serif;
-    text-align: center;
-    min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    text-align: center;
 }
 
 .container {
     width: 90%;
     max-width: 650px;
-    padding: 30px 15px;
+    padding: 25px;
 }
 
-h1 {
-    color: #ff1515;
-    font-size: 35px;
-    text-shadow: 0 0 18px red;
+.logo {
+    color: red;
+    font-size: 48px;
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px red;
 }
 
 button {
-    background: #d00000;
-    color: white;
-    border: 2px solid red;
+    margin-top: 35px;
     padding: 18px 35px;
+    background: #c90000;
+    border: 2px solid red;
+    color: white;
     font-size: 21px;
-    border-radius: 8px;
+    border-radius: 7px;
     cursor: pointer;
-    margin-top: 30px;
-    box-shadow: 0 0 20px red;
+    box-shadow: 0 0 25px red;
 }
 
-button:hover {
-    background: red;
+button:active {
+    transform: scale(.96);
 }
 
 #warning {
@@ -53,43 +54,50 @@ button:hover {
 }
 
 .alert {
-    color: red;
-    font-size: 34px;
+    color: #ff1010;
+    font-size: clamp(25px, 6vw, 39px);
     font-weight: bold;
-    animation: flash 0.7s infinite alternate;
-    margin: 30px 0;
+    text-shadow: 0 0 20px red;
+    animation: blink .5s infinite alternate;
 }
 
-@keyframes flash {
+@keyframes blink {
     from { opacity: 1; }
-    to { opacity: 0.35; }
+    to { opacity: .3; }
 }
 
 .message {
     color: #ff5555;
-    font-size: 19px;
-    margin: 20px 0;
+    font-size: 18px;
+    min-height: 55px;
+    margin-top: 30px;
 }
 
-.bar {
+.progress-box {
+    height: 20px;
     width: 100%;
-    height: 18px;
     background: #222;
     border: 1px solid red;
     margin-top: 25px;
 }
 
-.progress {
-    width: 0%;
+#progress {
     height: 100%;
+    width: 0%;
     background: red;
-    transition: width 8s linear;
+    box-shadow: 0 0 15px red;
+    transition: width 12s linear;
 }
 
-.small {
-    color: #777;
-    font-size: 11px;
+#percent {
+    color: red;
+    font-size: 22px;
+}
+
+.note {
     margin-top: 35px;
+    color: #888;
+    font-size: 11px;
 }
 </style>
 </head>
@@ -97,42 +105,49 @@ button:hover {
 <body>
 
 <div class="container" id="welcome">
-    <h1>به دنیای EDEN خوش آمدید</h1>
-    <p>برای ورود آماده شوید...</p>
+    <div class="logo">EDEN</div>
+    <h2>به دنیای EDEN خوش آمدید</h2>
+    <p>برای ادامه آماده شوید...</p>
     <button onclick="start()">برای ادامه کلیک کنید</button>
 </div>
 
 <div class="container" id="warning">
-    <div class="alert">⚠ شما در حال HACK شدن هستید! ⚠</div>
+    <div class="alert">
+        ⚠ شما در حال HACK شدن هستید! ⚠
+    </div>
 
     <div class="message" id="message">
         هشدار امنیتی: فعالیت مشکوک شناسایی شد...
     </div>
 
-    <div class="bar">
-        <div class="progress" id="progress"></div>
+    <div class="progress-box">
+        <div id="progress"></div>
     </div>
 
     <p id="percent">0%</p>
 
-    <div class="small">
+    <div class="note">
         شبیه‌سازی نمایشی؛ هیچ دستگاه یا اطلاعاتی مورد دسترسی قرار نمی‌گیرد.
     </div>
 </div>
 
 <script>
-function start() {
+async function start() {
     document.getElementById("welcome").style.display = "none";
     document.getElementById("warning").style.display = "block";
 
-    // بوق ممتد ۳ ثانیه‌ای
-    const audio = new (window.AudioContext || window.webkitAudioContext)();
+    // بوق ممتد سه ثانیه‌ای
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    const audio = new AudioContext();
+
+    await audio.resume();
+
     const oscillator = audio.createOscillator();
     const volume = audio.createGain();
 
     oscillator.type = "sawtooth";
-    oscillator.frequency.value = 1000;
-    volume.gain.value = 0.12;
+    oscillator.frequency.value = 950;
+    volume.gain.value = 0.13;
 
     oscillator.connect(volume);
     volume.connect(audio.destination);
@@ -147,34 +162,40 @@ function start() {
     // نوار پیشرفت
     setTimeout(() => {
         document.getElementById("progress").style.width = "100%";
-    }, 200);
+    }, 100);
 
-    // نمایش درصد
+    // درصد پیشرفت
     let number = 0;
+
     const counter = setInterval(() => {
         number++;
-        document.getElementById("percent").innerText = number + "%";
+        document.getElementById("percent").textContent = number + "%";
 
         if (number >= 100) {
             clearInterval(counter);
         }
-    }, 80);
+    }, 120);
 
-    // پیام‌های مرحله‌ای
+    // پیام‌های متوالی
     const messages = [
-        "هشدار امنیتی: فعالیت مشکوک شناسایی شد...",
+        "هشدار: فعالیت مشکوک شناسایی شد...",
         "در حال بررسی اتصال...",
         "در حال اسکن سیستم...",
-        "در حال بررسی اطلاعات...",
+        "در حال بررسی داده‌ها...",
+        "در حال تکمیل فرآیند...",
         "فرآیند شبیه‌سازی تکمیل شد."
     ];
 
     let index = 0;
 
-    setInterval(() => {
+    const messageTimer = setInterval(() => {
+        index++;
+
         if (index < messages.length) {
-            document.getElementById("message").innerText = messages[index];
-            index++;
+            document.getElementById("message").textContent =
+                messages[index];
+        } else {
+            clearInterval(messageTimer);
         }
     }, 2000);
 }
