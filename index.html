@@ -3,203 +3,424 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EDEN Security</title>
+<meta name="theme-color" content="#050505">
+<title>EDEN | Cyber Operations</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: #050505;
-    color: white;
-    font-family: Tahoma, Arial, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+:root{
+ --red:#ff2020;
+ --darkred:#680000;
+ --green:#00ff88;
+ --bg:#030505;
 }
 
-.container {
-    width: 90%;
-    max-width: 650px;
-    padding: 25px;
+body{
+ margin:0;
+ background:var(--bg);
+ color:#ddd;
+ font-family:Consolas,monospace;
+ overflow-x:hidden;
+ min-height:100vh;
 }
 
-.logo {
-    color: red;
-    font-size: 48px;
-    letter-spacing: 8px;
-    text-shadow: 0 0 20px red;
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ opacity:.19;
+ z-index:0;
+ pointer-events:none;
 }
 
-button {
-    margin-top: 35px;
-    padding: 18px 35px;
-    background: #c90000;
-    border: 2px solid red;
-    color: white;
-    font-size: 21px;
-    border-radius: 7px;
-    cursor: pointer;
-    box-shadow: 0 0 25px red;
+.overlay{
+ position:fixed;
+ inset:0;
+ z-index:1;
+ pointer-events:none;
+ background:repeating-linear-gradient(
+ transparent 0px,
+ rgba(255,0,0,.025) 1px,
+ transparent 3px
+ );
 }
 
-button:active {
-    transform: scale(.96);
+.screen{
+ position:relative;
+ z-index:2;
+ max-width:1050px;
+ width:94%;
+ margin:auto;
+ padding:30px 0;
 }
 
-#warning {
-    display: none;
+header{
+ border-bottom:1px solid #500;
+ padding:20px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
 
-.alert {
-    color: #ff1010;
-    font-size: clamp(25px, 6vw, 39px);
-    font-weight: bold;
-    text-shadow: 0 0 20px red;
-    animation: blink .5s infinite alternate;
+.brand{
+ color:var(--red);
+ font-size:38px;
+ font-weight:bold;
+ letter-spacing:8px;
+ text-shadow:0 0 20px red;
 }
 
-@keyframes blink {
-    from { opacity: 1; }
-    to { opacity: .3; }
+.status{
+ color:var(--green);
+ font-size:12px;
 }
 
-.message {
-    color: #ff5555;
-    font-size: 18px;
-    min-height: 55px;
-    margin-top: 30px;
+#welcome{
+ text-align:center;
+ padding-top:13vh;
 }
 
-.progress-box {
-    height: 20px;
-    width: 100%;
-    background: #222;
-    border: 1px solid red;
-    margin-top: 25px;
+#welcome h1{
+ font-size:clamp(45px,10vw,90px);
+ color:red;
+ letter-spacing:12px;
+ text-shadow:0 0 25px red;
 }
 
-#progress {
-    height: 100%;
-    width: 0%;
-    background: red;
-    box-shadow: 0 0 15px red;
-    transition: width 12s linear;
+#welcome p{
+ color:#888;
+ font-size:16px;
 }
 
-#percent {
-    color: red;
-    font-size: 22px;
+button{
+ margin-top:35px;
+ padding:17px 40px;
+ color:white;
+ background:#850000;
+ border:1px solid red;
+ font-size:19px;
+ cursor:pointer;
+ box-shadow:0 0 25px #900;
+ transition:.3s;
 }
 
-.note {
-    margin-top: 35px;
-    color: #888;
-    font-size: 11px;
+button:hover{
+ background:red;
+ box-shadow:0 0 45px red;
+}
+
+#dashboard{display:none}
+
+.warning{
+ text-align:center;
+ border:1px solid red;
+ background:rgba(90,0,0,.15);
+ padding:25px 10px;
+ margin:25px 0;
+ box-shadow:0 0 25px #300;
+}
+
+.warning h1{
+ color:red;
+ font-size:clamp(25px,6vw,43px);
+ text-shadow:0 0 15px red;
+ animation:flicker 1s infinite;
+}
+
+@keyframes flicker{
+ 0%,90%,100%{opacity:1}
+ 92%{opacity:.4}
+ 95%{opacity:.8}
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+}
+
+.card{
+ background:rgba(15,15,15,.95);
+ border:1px solid #383838;
+ padding:18px;
+ min-height:100px;
+}
+
+.card h3{
+ color:#999;
+ font-size:12px;
+ margin:0 0 12px;
+}
+
+.value{
+ color:var(--green);
+ font-size:20px;
+}
+
+.red{color:red}
+
+.panel{
+ background:#080808;
+ border:1px solid #500;
+ margin-top:18px;
+ padding:20px;
+}
+
+.panel-title{
+ color:red;
+ border-bottom:1px solid #400;
+ padding-bottom:12px;
+ margin-bottom:12px;
+}
+
+#logs{
+ height:230px;
+ overflow:auto;
+ direction:ltr;
+ text-align:left;
+ font-size:12px;
+ line-height:2;
+ color:#00ff88;
+ overflow-wrap:anywhere;
+}
+
+.progress-wrap{
+ background:#222;
+ height:12px;
+ margin-top:12px;
+}
+
+#progress{
+ width:0;
+ height:100%;
+ background:red;
+ box-shadow:0 0 15px red;
+ transition:width 15s linear;
+}
+
+#percent{
+ color:red;
+ text-align:left;
+ direction:ltr;
+ margin-top:8px;
+}
+
+.footer{
+ text-align:center;
+ color:#555;
+ font-size:10px;
+ margin-top:30px;
+}
+
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr 1fr}
+ header{flex-direction:column;gap:12px}
+ .brand{font-size:30px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="container" id="welcome">
-    <div class="logo">EDEN</div>
-    <h2>به دنیای EDEN خوش آمدید</h2>
-    <p>برای ادامه آماده شوید...</p>
-    <button onclick="start()">برای ادامه کلیک کنید</button>
-</div>
+<canvas id="matrix"></canvas>
+<div class="overlay"></div>
 
-<div class="container" id="warning">
-    <div class="alert">
-        ⚠ شما در حال HACK شدن هستید! ⚠
-    </div>
+<div class="screen">
 
-    <div class="message" id="message">
-        هشدار امنیتی: فعالیت مشکوک شناسایی شد...
-    </div>
+<header>
+ <div class="brand">EDEN</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
 
-    <div class="progress-box">
-        <div id="progress"></div>
-    </div>
+<section id="welcome">
+ <h1>EDEN</h1>
+ <p>ADVANCED CYBER OPERATIONS INTERFACE</p>
+ <p>آماده شروع عملیات هستید؟</p>
+ <button onclick="start()">INITIALIZE SYSTEM</button>
+</section>
 
-    <p id="percent">0%</p>
+<section id="dashboard">
 
-    <div class="note">
-        شبیه‌سازی نمایشی؛ هیچ دستگاه یا اطلاعاتی مورد دسترسی قرار نمی‌گیرد.
-    </div>
+ <div class="warning">
+  <h1>⚠ شما در حال HACK شدن هستید! ⚠</h1>
+  <p style="color:#ff7777">CRITICAL SECURITY ALERT — LEVEL 5</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="card">
+   <h3>SYSTEM STATUS</h3>
+   <div class="value red">CRITICAL</div>
+  </div>
+
+  <div class="card">
+   <h3>NETWORK STATUS</h3>
+   <div class="value">ACTIVE</div>
+  </div>
+
+  <div class="card">
+   <h3>SECURITY LEVEL</h3>
+   <div class="value red">LEVEL 5</div>
+  </div>
+
+  <div class="card">
+   <h3>PROCESS ID</h3>
+   <div class="value">ED-9042</div>
+  </div>
+
+  <div class="card">
+   <h3>ENCRYPTION</h3>
+   <div class="value">AES-256</div>
+  </div>
+
+  <div class="card">
+   <h3>THREAT LEVEL</h3>
+   <div class="value red">HIGH</div>
+  </div>
+
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">LIVE SYSTEM TERMINAL</div>
+  <div id="logs"></div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">PROCESSING SEQUENCE</div>
+  <div class="progress-wrap">
+   <div id="progress"></div>
+  </div>
+  <div id="percent">0%</div>
+ </div>
+
+ <div class="footer">
+  EDEN CYBER OPERATIONS — FICTIONAL INTERFACE
+ </div>
+
+</section>
 </div>
 
 <script>
-async function start() {
-    document.getElementById("welcome").style.display = "none";
-    document.getElementById("warning").style.display = "block";
 
-    // بوق ممتد سه ثانیه‌ای
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const audio = new AudioContext();
+// MATRIX BACKGROUND
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
 
-    await audio.resume();
+let width,height,columns,drops;
 
-    const oscillator = audio.createOscillator();
-    const volume = audio.createGain();
-
-    oscillator.type = "sawtooth";
-    oscillator.frequency.value = 950;
-    volume.gain.value = 0.13;
-
-    oscillator.connect(volume);
-    volume.connect(audio.destination);
-
-    oscillator.start();
-
-    setTimeout(() => {
-        oscillator.stop();
-        audio.close();
-    }, 3000);
-
-    // نوار پیشرفت
-    setTimeout(() => {
-        document.getElementById("progress").style.width = "100%";
-    }, 100);
-
-    // درصد پیشرفت
-    let number = 0;
-
-    const counter = setInterval(() => {
-        number++;
-        document.getElementById("percent").textContent = number + "%";
-
-        if (number >= 100) {
-            clearInterval(counter);
-        }
-    }, 120);
-
-    // پیام‌های متوالی
-    const messages = [
-        "هشدار: فعالیت مشکوک شناسایی شد...",
-        "در حال بررسی اتصال...",
-        "در حال اسکن سیستم...",
-        "در حال بررسی داده‌ها...",
-        "در حال تکمیل فرآیند...",
-        "فرآیند شبیه‌سازی تکمیل شد."
-    ];
-
-    let index = 0;
-
-    const messageTimer = setInterval(() => {
-        index++;
-
-        if (index < messages.length) {
-            document.getElementById("message").textContent =
-                messages[index];
-        } else {
-            clearInterval(messageTimer);
-        }
-    }, 2000);
+function resize(){
+ width=canvas.width=window.innerWidth;
+ height=canvas.height=window.innerHeight;
+ columns=Math.floor(width/16);
+ drops=Array(columns).fill(1);
 }
-</script>
 
+resize();
+window.addEventListener("resize",resize);
+
+function drawMatrix(){
+ ctx.fillStyle="rgba(0,0,0,0.08)";
+ ctx.fillRect(0,0,width,height);
+ ctx.fillStyle="#ff1111";
+ ctx.font="14px monospace";
+
+ for(let i=0;i<drops.length;i++){
+  const char=Math.random()>0.5?"1":"0";
+  ctx.fillText(char,i*16,drops[i]*16);
+
+  if(drops[i]*16>height&&Math.random()>.975)
+   drops[i]=0;
+
+  drops[i]++;
+ }
+}
+
+setInterval(drawMatrix,55);
+
+
+// AUDIO ALERT
+let audioContext;
+
+async function playAlert(){
+
+ const AC=window.AudioContext||window.webkitAudioContext;
+ audioContext=new AC();
+ await audioContext.resume();
+
+ const oscillator=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+
+ oscillator.type="sawtooth";
+ oscillator.frequency.value=900;
+ gain.gain.value=.10;
+
+ oscillator.connect(gain);
+ gain.connect(audioContext.destination);
+
+ oscillator.start();
+
+ setTimeout(()=>oscillator.stop(),3000);
+
+ setTimeout(async()=>{
+  if(audioContext.state!=="closed")
+   await audioContext.close();
+ },3200);
+}
+
+
+// START
+function start(){
+
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+
+ playAlert();
+
+ const logBox=document.getElementById("logs");
+
+ const entries=[
+  "[SYSTEM] EDEN CORE INITIALIZED",
+  "[ALERT] Security warning activated",
+  "[NETWORK] Checking simulated connection...",
+  "[SCAN] Starting fictional security scan...",
+  "[ENGINE] Analyzing system status...",
+  "[WARNING] Critical alert level activated",
+  "[PROCESS] Running visual sequence...",
+  "[STATUS] Simulation sequence complete"
+ ];
+
+ let i=0;
+
+ function addLog(){
+  if(i>=entries.length)return;
+
+  const line=document.createElement("div");
+  line.textContent=entries[i];
+  logBox.appendChild(line);
+  logBox.scrollTop=logBox.scrollHeight;
+  i++;
+
+  setTimeout(addLog,1500);
+ }
+
+ addLog();
+
+ setTimeout(()=>{
+  document.getElementById("progress").style.width="100%";
+ },100);
+
+ let p=0;
+
+ const counter=setInterval(()=>{
+  p++;
+  document.getElementById("percent").textContent=p+"%";
+
+  if(p>=100)clearInterval(counter);
+ },150);
+}
+
+</script>
 </body>
 </html>
