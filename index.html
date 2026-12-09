@@ -3,764 +3,161 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EDEN — THE DARK SYSTEM</title>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Share+Tech+Mono&display=swap');
-
-:root {
-    --red: #ff1838;
-    --green: #00ff9c;
-    --bg: #030405;
-    --panel: rgba(12,15,19,.88);
-    --border: rgba(255,35,60,.24);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: var(--bg);
-    color: #d7dce2;
-    font-family: 'Share Tech Mono', monospace;
-    overflow-x: hidden;
-    min-height: 100vh;
-}
-
-#matrix {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: .13;
-    pointer-events: none;
-    z-index: -1;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-    background: repeating-linear-gradient(
-        transparent 0px,
-        rgba(255,255,255,.012) 1px,
-        transparent 2px
-    );
-}
-
-.container {
-    width: min(1400px, 94%);
-    margin: auto;
-}
-
-header {
-    height: 75px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-family: Orbitron;
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 5px;
-    color: var(--red);
-    text-shadow: 0 0 18px var(--red);
-}
-
-.status {
-    color: var(--green);
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.status span {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    background: var(--green);
-    border-radius: 50%;
-    margin-right: 8px;
-    box-shadow: 0 0 10px var(--green);
-    animation: pulse 1.5s infinite;
-}
-
-@keyframes pulse {
-    50% { opacity: .2; }
-}
-
-.hero {
-    text-align: center;
-    padding: 65px 10px 45px;
-}
-
-.hero h1 {
-    font-family: Orbitron;
-    font-size: clamp(30px, 6vw, 65px);
-    letter-spacing: 9px;
-    color: white;
-    text-shadow: 0 0 30px rgba(255,0,40,.45);
-}
-
-.hero p {
-    color: var(--red);
-    margin-top: 15px;
-    letter-spacing: 5px;
-    font-size: 12px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 15px;
-}
-
-.panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 20px;
-    min-height: 150px;
-    position: relative;
-    overflow: hidden;
-    backdrop-filter: blur(12px);
-    box-shadow: 0 10px 35px rgba(0,0,0,.4);
-}
-
-.panel::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 40px;
-    height: 2px;
-    background: var(--red);
-    box-shadow: 0 0 12px var(--red);
-}
-
-.panel h3 {
-    color: var(--red);
-    font-family: Orbitron;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-}
-
-.metric {
-    font-family: Orbitron;
-    font-size: 30px;
-    color: white;
-}
-
-.sub {
-    font-size: 11px;
-    color: #69747d;
-    margin-top: 8px;
-}
-
-.green { color: var(--green); }
-
-.terminal {
-    grid-column: span 2;
-    min-height: 320px;
-}
-
-.terminal-content {
-    height: 230px;
-    overflow-y: auto;
-    font-size: 13px;
-    line-height: 1.9;
-    color: var(--green);
-}
-
-.terminal-content::-webkit-scrollbar {
-    width: 3px;
-}
-
-.terminal-content::-webkit-scrollbar-thumb {
-    background: var(--red);
-}
-
-.terminal-line {
-    animation: appear .25s ease;
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: translateX(-8px); }
-    to { opacity: 1; transform: translateX(0); }
-}
-
-.red { color: var(--red); }
-.white { color: white; }
-
-.chart {
-    width: 100%;
-    height: 110px;
-}
-
-.progress {
-    height: 5px;
-    background: #222;
-    margin-top: 12px;
-}
-
-.progress div {
-    height: 100%;
-    width: 0%;
-    background: var(--red);
-    box-shadow: 0 0 10px var(--red);
-    transition: width 1s;
-}
-
-.controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin: 25px 0;
-}
-
-button {
-    background: rgba(255,20,50,.08);
-    border: 1px solid var(--red);
-    color: white;
-    padding: 15px 20px;
-    font-family: Orbitron;
-    font-size: 10px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: .25s;
-}
-
-button:hover {
-    background: var(--red);
-    box-shadow: 0 0 25px rgba(255,0,40,.5);
-}
-
-button:disabled {
-    opacity: .35;
-    cursor: not-allowed;
-}
-
-.scenario {
-    border: 1px solid var(--border);
-    padding: 25px;
-    margin-top: 15px;
-    background: rgba(15,15,20,.8);
-}
-
-.scenario h2 {
-    font-family: Orbitron;
-    font-size: 15px;
-    color: var(--red);
-    margin-bottom: 12px;
-}
-
-#stageText {
-    color: #aaa;
-    line-height: 1.8;
-    font-size: 13px;
-}
-
-footer {
-    padding: 35px 0;
-    text-align: center;
-    color: #454b50;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-.glitch {
-    animation: glitch .15s infinite;
-}
-
-@keyframes glitch {
-    0% { transform: translate(0); }
-    25% { transform: translate(2px,-1px); }
-    50% { transform: translate(-2px,1px); }
-    75% { transform: translate(1px,2px); }
-    100% { transform: translate(0); }
-}
-
-@media(max-width:750px) {
-    .grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .terminal {
-        grid-column: span 2;
-    }
-
-    .hero {
-        padding-top: 50px;
-    }
-
-    .hero h1 {
-        letter-spacing: 4px;
-    }
-
-    .panel {
-        padding: 15px;
-    }
-
-    .metric {
-        font-size: 23px;
-    }
-
-    button {
-        flex: 1;
-        min-width: 130px;
-    }
-}
-
-@media(max-width:400px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .terminal {
-        grid-column: span 1;
-    }
-}
-</style>
+<meta name="theme-color" content="#05080c">
+<title>EDEN — The Dark System</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
 <canvas id="matrix"></canvas>
 
-<div class="container">
+<div class="scanlines"></div>
 
 <header>
-    <div class="logo">EDEN</div>
-    <div class="status"><span></span>SYSTEM ONLINE</div>
+    <div class="logo">EDEN<span>.</span></div>
+    <div class="system-status">
+        <span class="pulse"></span>
+        SYSTEM ONLINE
+    </div>
 </header>
 
+<main>
+
 <section class="hero">
-    <h1 id="title">THE DARK SYSTEM</h1>
-    <p>ADVANCED DIGITAL ENVIRONMENT</p>
-</section>
+    <div class="eyebrow">ADVANCED SYSTEM INTERFACE / 2026</div>
 
-<div class="grid">
+    <h1>THE DARK<br><span>SYSTEM</span></h1>
 
-    <div class="panel">
-        <h3>SYSTEM STATUS</h3>
-        <div class="metric green" id="system">ONLINE</div>
-        <div class="sub">CORE ENGINE ACTIVE</div>
-    </div>
-
-    <div class="panel">
-        <h3>CPU LOAD</h3>
-        <div class="metric" id="cpu">24.8%</div>
-        <div class="progress"><div id="cpuBar"></div></div>
-    </div>
-
-    <div class="panel">
-        <h3>NETWORK</h3>
-        <div class="metric" id="network">84.2</div>
-        <div class="sub">SIMULATED MB/S</div>
-    </div>
-
-    <div class="panel terminal">
-        <h3>LIVE TERMINAL / EDEN CORE</h3>
-        <div class="terminal-content" id="terminal">
-            <div class="terminal-line">EDEN CORE INITIALIZED...</div>
-            <div class="terminal-line">Loading environment...</div>
-            <div class="terminal-line green">SYSTEM READY.</div>
-        </div>
-    </div>
-
-    <div class="panel">
-        <h3>SECURITY LEVEL</h3>
-        <div class="metric green" id="security">98%</div>
-        <div class="sub">SIMULATED SECURITY INDEX</div>
-    </div>
-
-    <div class="panel">
-        <h3>LIVE ACTIVITY</h3>
-        <canvas class="chart" id="chart"></canvas>
-        <div class="sub">REAL-TIME SIMULATION</div>
-    </div>
-
-</div>
-
-<div class="scenario">
-    <h2 id="stageTitle">MISSION 00 — INITIALIZATION</h2>
-    <p id="stageText">
-        EDEN is standing by. All systems are operational.
-        Awaiting user authorization to begin the sequence.
+    <p class="subtitle">
+        Intelligence is the ultimate weapon.
     </p>
 
-    <div class="progress">
-        <div id="stageProgress"></div>
+    <button id="startButton">INITIALIZE SYSTEM</button>
+</section>
+
+<section class="dashboard">
+
+    <div class="section-title">
+        <span>01 / SYSTEM OVERVIEW</span>
+        <span id="clock">00:00:00</span>
     </div>
 
-    <div class="controls">
-        <button onclick="nextStage()" id="startBtn">INITIALIZE SYSTEM</button>
-        <button onclick="toggleSound()" id="soundBtn">SOUND: OFF</button>
-        <button onclick="glitchEffect()">GLITCH EFFECT</button>
-        <button onclick="resetSystem()">RESET SYSTEM</button>
+    <div class="metrics">
+
+        <div class="card">
+            <small>CPU LOAD</small>
+            <strong id="cpu">32%</strong>
+            <div class="bar"><div id="cpuBar"></div></div>
+        </div>
+
+        <div class="card">
+            <small>MEMORY</small>
+            <strong id="memory">64%</strong>
+            <div class="bar"><div id="memoryBar"></div></div>
+        </div>
+
+        <div class="card">
+            <small>NETWORK</small>
+            <strong id="network">128 MB</strong>
+            <div class="bar"><div id="networkBar"></div></div>
+        </div>
+
+        <div class="card">
+            <small>SECURITY</small>
+            <strong class="green">ACTIVE</strong>
+            <div class="security-line"></div>
+        </div>
+
     </div>
-</div>
+
+    <div class="workspace">
+
+        <div class="panel terminal-panel">
+
+            <div class="panel-heading">
+                <span>LIVE TERMINAL</span>
+                <span class="green">● LOCAL SIMULATION</span>
+            </div>
+
+            <div id="terminal">
+                <div class="terminal-line">EDEN SYSTEM INITIALIZED</div>
+                <div class="terminal-line">Type <span class="green">help</span> to see commands.</div>
+            </div>
+
+            <div class="input-area">
+                <span>eden@system:~$</span>
+                <input id="command" autocomplete="off"
+                placeholder="Enter command...">
+            </div>
+
+        </div>
+
+        <div class="panel activity-panel">
+
+            <div class="panel-heading">
+                SYSTEM ACTIVITY
+            </div>
+
+            <div class="activity">
+                <span class="green">●</span>
+                Core systems operational
+            </div>
+
+            <div class="activity">
+                <span class="green">●</span>
+                Encryption module ready
+            </div>
+
+            <div class="activity">
+                <span class="green">●</span>
+                Local interface connected
+            </div>
+
+            <div class="activity">
+                <span class="yellow">●</span>
+                Awaiting user command
+            </div>
+
+            <div class="chart">
+                <div class="chart-title">SYSTEM PERFORMANCE</div>
+                <div id="chartBars"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="panel mission">
+
+        <div class="panel-heading">
+            <span>MISSION CONTROL</span>
+            <span class="green">STAGE 01</span>
+        </div>
+
+        <h2 id="missionTitle">AWAITING INITIALIZATION</h2>
+
+        <p id="missionDescription">
+            The system is ready. Begin the sequence when you are ready.
+        </p>
+
+        <div class="progress">
+            <div id="progressBar"></div>
+        </div>
+
+        <button id="nextButton">BEGIN SEQUENCE →</button>
+
+    </div>
+
+</section>
+
+</main>
 
 <footer>
-    EDEN — THE DARK SYSTEM // FICTIONAL SIMULATION
+    EDEN SYSTEMS © 2026 — INTERACTIVE FICTIONAL INTERFACE
 </footer>
 
-</div>
-
-<script>
-
-// DIGITAL RAIN
-
-const canvas = document.getElementById("matrix");
-const ctx = canvas.getContext("2d");
-
-function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-}
-
-resize();
-window.addEventListener("resize", resize);
-
-const letters = "01EDENSYSTEMアイウエオ";
-const fontSize = 14;
-let drops = [];
-
-function initRain() {
-    drops = Array(Math.ceil(canvas.width / fontSize)).fill(1);
-}
-
-initRain();
-window.addEventListener("resize", initRain);
-
-function drawRain() {
-    ctx.fillStyle = "rgba(3,4,5,0.08)";
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-
-    ctx.fillStyle = "#ff1838";
-    ctx.font = fontSize + "px monospace";
-
-    drops.forEach((y,i) => {
-        const text = letters[Math.floor(Math.random()*letters.length)];
-        ctx.fillText(text,i*fontSize,y*fontSize);
-
-        if(y*fontSize > canvas.height && Math.random() > .975)
-            drops[i] = 0;
-
-        drops[i]++;
-    });
-}
-
-setInterval(drawRain,45);
-
-
-// TERMINAL ENGINE
-
-const terminal = document.getElementById("terminal");
-
-function log(message,type="normal") {
-    const line = document.createElement("div");
-    line.className = "terminal-line";
-
-    if(type === "error") line.className += " red";
-    if(type === "success") line.className += " green";
-    if(type === "white") line.className += " white";
-
-    line.textContent = "> " + message;
-
-    terminal.appendChild(line);
-    terminal.scrollTop = terminal.scrollHeight;
-
-    if(terminal.children.length > 80) {
-        terminal.removeChild(terminal.firstChild);
-    }
-}
-
-function typeSequence(lines, callback) {
-    let i = 0;
-
-    function next() {
-        if(i >= lines.length) {
-            if(callback) callback();
-            return;
-        }
-
-        log(lines[i].text,lines[i].type);
-        i++;
-
-        setTimeout(next,lines[i-1].delay || 700);
-    }
-
-    next();
-}
-
-
-// SCENARIO ENGINE
-
-const stages = [
-
-{
-title:"MISSION 01 — CORE INITIALIZATION",
-text:"The EDEN core is starting. Internal systems are being checked.",
-lines:[
-["Initializing EDEN core...","normal"],
-["Checking virtual environment...","normal"],
-["Loading system modules...","normal"],
-["All modules operational.","success"]
-]
-},
-
-{
-title:"MISSION 02 — NETWORK ANALYSIS",
-text:"A simulated network analysis sequence has started.",
-lines:[
-["Establishing virtual network interface...","normal"],
-["Scanning simulated network environment...","normal"],
-["Analyzing connection stability...","normal"],
-["Network analysis completed.","success"]
-]
-},
-
-{
-title:"MISSION 03 — SECURITY PROTOCOL",
-text:"The security engine is performing a fictional diagnostic sequence.",
-lines:[
-["Loading security protocols...","normal"],
-["Checking virtual access permissions...","normal"],
-["Analyzing system integrity...","normal"],
-["Security verification successful.","success"]
-]
-},
-
-{
-title:"MISSION 04 — SYSTEM ALERT",
-text:"An unexpected simulated event has been detected. Emergency mode activated.",
-lines:[
-["WARNING: SIMULATED ANOMALY DETECTED","error"],
-["Activating emergency interface...","normal"],
-["Running diagnostic sequence...","normal"],
-["System integrity restored.","success"]
-]
-},
-
-{
-title:"MISSION 05 — EDEN AWAKENING",
-text:"All scenario stages completed. EDEN is fully operational.",
-lines:[
-["Final system verification...","normal"],
-["Synchronizing virtual modules...","normal"],
-["EDEN CORE: FULLY OPERATIONAL","success"],
-["MISSION COMPLETED.","white"]
-]
-}
-
-];
-
-let currentStage = -1;
-let busy = false;
-
-function nextStage() {
-    if(busy) return;
-
-    currentStage++;
-
-    if(currentStage >= stages.length) {
-        currentStage = stages.length - 1;
-        log("ALL MISSIONS COMPLETED.","success");
-        document.getElementById("startBtn").textContent = "COMPLETED";
-        document.getElementById("startBtn").disabled = true;
-        return;
-    }
-
-    busy = true;
-
-    const stage = stages[currentStage];
-
-    document.getElementById("stageTitle").textContent = stage.title;
-    document.getElementById("stageText").textContent = stage.text;
-
-    document.getElementById("stageProgress").style.width =
-        ((currentStage+1)/stages.length*100)+"%";
-
-    log("================================","error");
-    log(stage.title,"white");
-
-    const formatted = stage.lines.map(item => ({
-        text:item[0],
-        type:item[1],
-        delay:650
-    }));
-
-    typeSequence(formatted,() => {
-        busy = false;
-
-        if(currentStage === stages.length-1) {
-            document.getElementById("startBtn").textContent = "MISSION COMPLETE";
-            document.getElementById("startBtn").disabled = true;
-        } else {
-            document.getElementById("startBtn").textContent = "NEXT SEQUENCE";
-        }
-    });
-
-    if(currentStage === 3) {
-        document.body.classList.add("glitch");
-
-        setTimeout(() => {
-            document.body.classList.remove("glitch");
-        },1000);
-
-        playAlert();
-    }
-}
-
-
-// LIVE DASHBOARD
-
-function updateDashboard() {
-    const cpu = (20+Math.random()*55).toFixed(1);
-    const network = (50+Math.random()*80).toFixed(1);
-
-    document.getElementById("cpu").textContent = cpu+"%";
-    document.getElementById("cpuBar").style.width = cpu+"%";
-    document.getElementById("network").textContent = network;
-}
-
-setInterval(updateDashboard,1800);
-
-
-// CHART
-
-const chart = document.getElementById("chart");
-const chartCtx = chart.getContext("2d");
-
-let chartData = Array.from({length:30},()=>Math.random()*90);
-
-function drawChart() {
-    const w = chart.clientWidth;
-    const h = 110;
-
-    chart.width = w*devicePixelRatio;
-    chart.height = h*devicePixelRatio;
-
-    chartCtx.scale(devicePixelRatio,devicePixelRatio);
-
-    chartData.push(Math.random()*90);
-    chartData.shift();
-
-    chartCtx.beginPath();
-
-    chartData.forEach((v,i) => {
-        const x = i*w/(chartData.length-1);
-        const y = h-v;
-
-        if(i===0) chartCtx.moveTo(x,y);
-        else chartCtx.lineTo(x,y);
-    });
-
-    chartCtx.strokeStyle = "#ff1838";
-    chartCtx.lineWidth = 2;
-    chartCtx.shadowBlur = 12;
-    chartCtx.shadowColor = "#ff1838";
-    chartCtx.stroke();
-}
-
-setInterval(drawChart,500);
-
-
-// SOUND ENGINE
-
-let audioContext = null;
-let soundEnabled = false;
-
-function toggleSound() {
-    soundEnabled = !soundEnabled;
-
-    document.getElementById("soundBtn").textContent =
-        "SOUND: "+(soundEnabled?"ON":"OFF");
-
-    if(soundEnabled) {
-        audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        audioContext.resume();
-        playTone(440,.15);
-    }
-}
-
-function playTone(freq,duration) {
-    if(!soundEnabled || !audioContext) return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.frequency.value = freq;
-    oscillator.type = "sawtooth";
-
-    gain.gain.setValueAtTime(.04,audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-        .001,audioContext.currentTime+duration
-    );
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime+duration);
-}
-
-function playAlert() {
-    if(!soundEnabled) return;
-
-    playTone(880,.4);
-
-    setTimeout(()=>playTone(660,.4),450);
-    setTimeout(()=>playTone(880,.4),900);
-}
-
-
-// GLITCH
-
-function glitchEffect() {
-    document.body.classList.add("glitch");
-
-    log("VISUAL INTERFERENCE ACTIVATED","error");
-
-    playTone(120,.5);
-
-    setTimeout(()=>{
-        document.body.classList.remove("glitch");
-    },1200);
-}
-
-
-// RESET
-
-function resetSystem() {
-    currentStage = -1;
-    busy = false;
-
-    terminal.innerHTML = "";
-
-    document.getElementById("stageTitle").textContent =
-        "MISSION 00 — INITIALIZATION";
-
-    document.getElementById("stageText").textContent =
-        "EDEN is standing by. All systems are operational.";
-
-    document.getElementById("stageProgress").style.width = "0%";
-
-    document.getElementById("startBtn").disabled = false;
-    document.getElementById("startBtn").textContent = "INITIALIZE SYSTEM";
-
-    log("EDEN CORE RESET SUCCESSFUL","success");
-}
-
-</script>
+<script src="app.js"></script>
 
 </body>
 </html>
