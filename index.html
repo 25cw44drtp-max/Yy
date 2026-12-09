@@ -1,187 +1,235 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Security Alert</title>
+<title>EDEN</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-  margin: 0;
-  background: #030303;
-  color: white;
-  font-family: monospace;
-  text-align: center;
-  overflow-x: hidden;
+    margin: 0;
+    background: #030303;
+    color: white;
+    font-family: Tahoma, Arial, sans-serif;
+    text-align: center;
 }
 
-.container {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
 }
 
-.warning {
-  color: red;
-  font-size: clamp(30px, 7vw, 55px);
-  font-weight: bold;
-  text-shadow: 0 0 15px red;
-  animation: glitch 0.7s infinite;
+#alertPage { display: none; }
+
+.logo {
+    font-size: 75px;
+    color: red;
+    letter-spacing: 10px;
+    text-shadow: 0 0 20px red, 0 0 50px darkred;
 }
 
-@keyframes glitch {
-  0%, 100% { transform: translate(0); }
-  25% { transform: translate(-3px, 2px); }
-  50% { transform: translate(3px, -2px); }
-  75% { transform: translate(-2px, -1px); }
-}
-
-.box {
-  width: min(100%, 500px);
-  border: 2px solid red;
-  box-shadow: 0 0 25px red;
-  padding: 25px;
-  margin-top: 25px;
-  background: #100000;
-}
-
-.status {
-  color: #ff5555;
-  font-size: 17px;
-  margin: 20px;
-}
-
-.progress {
-  width: 100%;
-  height: 18px;
-  background: #333;
-  border: 1px solid red;
-  margin-top: 20px;
-}
-
-.bar {
-  width: 0%;
-  height: 100%;
-  background: red;
-  box-shadow: 0 0 15px red;
-  transition: width 0.3s;
-}
-
-.logs {
-  color: #ff4444;
-  text-align: left;
-  font-size: 13px;
-  line-height: 2;
-  margin-top: 25px;
-}
-
-.footer {
-  color: #777;
-  font-size: 11px;
-  margin-top: 30px;
+.welcome {
+    font-size: 21px;
+    margin: 25px 0 40px;
+    color: #ddd;
 }
 
 button {
-  background: darkred;
-  color: white;
-  border: 1px solid red;
-  padding: 14px 25px;
-  font-size: 16px;
-  cursor: pointer;
-  margin-top: 20px;
+    background: #b00000;
+    color: white;
+    border: 1px solid red;
+    padding: 18px 45px;
+    font-size: 19px;
+    font-family: Tahoma;
+    cursor: pointer;
+    box-shadow: 0 0 25px red;
+    border-radius: 5px;
+}
+
+button:hover { background: red; }
+
+.box {
+    width: min(100%, 520px);
+    background: #100000;
+    border: 2px solid red;
+    padding: 25px;
+    box-shadow: 0 0 30px red;
+}
+
+.warning {
+    color: red;
+    font-size: clamp(28px, 7vw, 45px);
+    text-shadow: 0 0 15px red;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0.2; }
+}
+
+.progress {
+    width: 100%;
+    height: 18px;
+    background: #333;
+    border: 1px solid red;
+    margin-top: 25px;
+}
+
+.bar {
+    width: 0%;
+    height: 100%;
+    background: red;
+    box-shadow: 0 0 15px red;
+    transition: width 0.2s;
+}
+
+.status {
+    color: #ff5555;
+    margin: 20px;
+}
+
+.logs {
+    color: #ff5555;
+    text-align: right;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.note {
+    color: #888;
+    font-size: 11px;
+    margin-top: 25px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<!-- صفحه ورود EDEN -->
 
-<h1 class="warning">⚠ SECURITY ALERT ⚠</h1>
+<div class="page" id="welcomePage">
 
-<div class="box">
+    <h1 class="logo">EDEN</h1>
 
-<h2>YOU ARE BEING HACKED</h2>
+    <p class="welcome">
+        به دنیای EDEN خوش آمدید
+    </p>
 
-<p class="status" id="status">
-SECURITY SIMULATION INITIALISING...
-</p>
-
-<div class="progress">
-<div class="bar" id="bar"></div>
-</div>
-
-<h3 id="percentage">0%</h3>
-
-<div class="logs" id="logs">
-> Initialising simulation...<br>
-> Checking security status...<br>
-> Preparing visual effects...
-</div>
-
-<button onclick="startScan()">START SIMULATION</button>
+    <button onclick="start()">
+        برای ادامه کلیک کنید
+    </button>
 
 </div>
 
-<div class="footer">
-FICTIONAL CYBERSECURITY SIMULATION — NO DEVICE ACCESS
-</div>
+
+<!-- صفحه هشدار نمایشی -->
+
+<div class="page" id="alertPage">
+
+    <div class="box">
+
+        <h1 class="warning">
+            ⚠ هشدار امنیتی ⚠
+        </h1>
+
+        <h2>شما در حال مشاهده یک هشدار امنیتی هستید</h2>
+
+        <p class="status" id="status">
+            آماده‌سازی نمایش...
+        </p>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <h3 id="percent">0%</h3>
+
+        <div class="logs" id="logs"></div>
+
+        <p class="note">
+            این یک شبیه‌سازی نمایشی است و هیچ دستگاهی مورد دسترسی قرار نمی‌گیرد.
+        </p>
+
+    </div>
 
 </div>
+
 
 <script>
-let progress = 0;
-let running = false;
 
-function startScan() {
-  if (running) return;
+async function start() {
 
-  running = true;
-  progress = 0;
+    document.getElementById("welcomePage").style.display = "none";
+    document.getElementById("alertPage").style.display = "flex";
 
-  const status = document.getElementById("status");
-  const bar = document.getElementById("bar");
-  const percentage = document.getElementById("percentage");
-  const logs = document.getElementById("logs");
+    const audioContext = new (
+        window.AudioContext || window.webkitAudioContext
+    )();
 
-  logs.innerHTML = "> Starting simulation...<br>";
+    await audioContext.resume();
 
-  const messages = [
-    "Checking simulated network...",
-    "Analysing security status...",
-    "Scanning simulated files...",
-    "Checking simulated connections...",
-    "Simulation complete!"
-  ];
+    function beep() {
 
-  const timer = setInterval(() => {
-    progress += 2;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
 
-    bar.style.width = progress + "%";
-    percentage.textContent = progress + "%";
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
 
-    if (progress % 20 === 0) {
-      const index = Math.min(progress / 20 - 1, 4);
-      status.textContent = messages[index];
+        oscillator.type = "sawtooth";
+        oscillator.frequency.value = 1000;
 
-      logs.innerHTML += "> " + messages[index] + "<br>";
+        gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.7);
     }
 
-    if (progress >= 100) {
-      clearInterval(timer);
-      status.textContent = "SIMULATION COMPLETE";
-      logs.innerHTML += "> No device was accessed or changed.";
-      running = false;
-    }
-  }, 150);
+    beep();
+
+    let progress = 0;
+
+    const messages = [
+        "بررسی وضعیت امنیتی...",
+        "تحلیل اتصالات...",
+        "بررسی فایل‌های شبیه‌سازی‌شده...",
+        "در حال تکمیل بررسی...",
+        "نمایش با موفقیت به پایان رسید."
+    ];
+
+    const timer = setInterval(function() {
+
+        progress++;
+
+        document.getElementById("bar").style.width = progress + "%";
+        document.getElementById("percent").innerText = progress + "%";
+
+        if (progress % 20 === 0) {
+
+            const index = progress / 20 - 1;
+
+            document.getElementById("status").innerText =
+                messages[index];
+
+            document.getElementById("logs").innerHTML +=
+                "> " + messages[index] + "<br>";
+        }
+
+        if (progress >= 100) {
+            clearInterval(timer);
+            audioContext.close();
+        }
+
+    }, 100);
+
 }
+
 </script>
 
 </body>
