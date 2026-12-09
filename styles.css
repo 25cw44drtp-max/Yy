@@ -1,0 +1,346 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --green: #00ff9c;
+    --blue: #00bfff;
+    --background: #05080c;
+    --panel: rgba(9, 18, 25, .88);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--background);
+    color: white;
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#matrix {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: .15;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: .12;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        transparent 3px,
+        rgba(0,255,150,.08) 4px
+    );
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0,255,150,.15);
+    background: rgba(0,0,0,.65);
+}
+
+.logo {
+    font-family: Orbitron;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.system-status {
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 12px var(--green);
+    animation: blink 1s infinite;
+}
+
+main {
+    max-width: 1250px;
+    margin: auto;
+    padding: 50px 25px;
+}
+
+.hero {
+    text-align: center;
+    padding: 60px 10px 90px;
+}
+
+.eyebrow {
+    color: var(--green);
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+h1 {
+    font-family: Orbitron;
+    font-size: clamp(48px, 10vw, 110px);
+    line-height: 1.05;
+    margin: 25px 0;
+    text-shadow: 0 0 35px rgba(0,255,150,.2);
+}
+
+h1 span {
+    color: var(--green);
+}
+
+.subtitle {
+    color: #81949c;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+}
+
+button {
+    border: 1px solid var(--green);
+    background: rgba(0,255,150,.08);
+    color: var(--green);
+    padding: 15px 30px;
+    font-family: Orbitron;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: var(--green);
+    color: black;
+    box-shadow: 0 0 25px rgba(0,255,150,.4);
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    color: var(--green);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card, .panel {
+    background: var(--panel);
+    border: 1px solid rgba(0,255,150,.15);
+    padding: 22px;
+    backdrop-filter: blur(12px);
+}
+
+.card small {
+    display: block;
+    color: #8a9da5;
+    letter-spacing: 2px;
+}
+
+.card strong {
+    display: block;
+    font-family: Orbitron;
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.green {
+    color: var(--green) !important;
+}
+
+.yellow {
+    color: #ffd166;
+}
+
+.bar, .progress {
+    height: 4px;
+    background: #18242a;
+    overflow: hidden;
+}
+
+.bar div, .progress div {
+    height: 100%;
+    width: 40%;
+    background: var(--green);
+    box-shadow: 0 0 12px var(--green);
+    transition: width .5s;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    font-family: Orbitron;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    margin-bottom: 20px;
+}
+
+#terminal {
+    height: 250px;
+    overflow-y: auto;
+    font-size: 15px;
+    color: #9aabb2;
+    line-height: 1.8;
+}
+
+.terminal-line {
+    animation: appear .3s ease;
+    overflow-wrap: anywhere;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid rgba(0,255,150,.15);
+    padding-top: 15px;
+    color: var(--green);
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.activity {
+    padding: 10px 0;
+    color: #9aabb2;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.chart {
+    margin-top: 30px;
+}
+
+.chart-title {
+    color: var(--green);
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+#chartBars {
+    height: 75px;
+    display: flex;
+    align-items: end;
+    gap: 5px;
+}
+
+.chart-bar {
+    flex: 1;
+    background: linear-gradient(to top, #007a50, var(--green));
+    opacity: .8;
+    transition: height .4s;
+}
+
+.mission {
+    margin-top: 20px;
+}
+
+.mission h2 {
+    font-family: Orbitron;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.mission p {
+    color: #81949c;
+    margin-bottom: 25px;
+}
+
+.mission button {
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #53646b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+@keyframes blink {
+    50% { opacity: .25; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 0 20px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .hero {
+        padding: 60px 5px;
+    }
+
+    .metrics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card strong {
+        font-size: 22px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+}
