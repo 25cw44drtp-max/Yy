@@ -10,226 +10,174 @@
 
 body {
     margin: 0;
-    background: #030303;
+    background: #050505;
     color: white;
     font-family: Tahoma, Arial, sans-serif;
     text-align: center;
-}
-
-.page {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 25px;
 }
 
-#alertPage { display: none; }
-
-.logo {
-    font-size: 75px;
-    color: red;
-    letter-spacing: 10px;
-    text-shadow: 0 0 20px red, 0 0 50px darkred;
+.container {
+    width: 90%;
+    max-width: 650px;
+    padding: 30px 15px;
 }
 
-.welcome {
-    font-size: 21px;
-    margin: 25px 0 40px;
-    color: #ddd;
+h1 {
+    color: #ff1515;
+    font-size: 35px;
+    text-shadow: 0 0 18px red;
 }
 
 button {
-    background: #b00000;
+    background: #d00000;
     color: white;
-    border: 1px solid red;
-    padding: 18px 45px;
-    font-size: 19px;
-    font-family: Tahoma;
-    cursor: pointer;
-    box-shadow: 0 0 25px red;
-    border-radius: 5px;
-}
-
-button:hover { background: red; }
-
-.box {
-    width: min(100%, 520px);
-    background: #100000;
     border: 2px solid red;
-    padding: 25px;
-    box-shadow: 0 0 30px red;
+    padding: 18px 35px;
+    font-size: 21px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 30px;
+    box-shadow: 0 0 20px red;
 }
 
-.warning {
+button:hover {
+    background: red;
+}
+
+#warning {
+    display: none;
+}
+
+.alert {
     color: red;
-    font-size: clamp(28px, 7vw, 45px);
-    text-shadow: 0 0 15px red;
-    animation: blink 0.8s infinite;
+    font-size: 34px;
+    font-weight: bold;
+    animation: flash 0.7s infinite alternate;
+    margin: 30px 0;
 }
 
-@keyframes blink {
-    50% { opacity: 0.2; }
+@keyframes flash {
+    from { opacity: 1; }
+    to { opacity: 0.35; }
 }
 
-.progress {
-    width: 100%;
-    height: 18px;
-    background: #333;
-    border: 1px solid red;
-    margin-top: 25px;
+.message {
+    color: #ff5555;
+    font-size: 19px;
+    margin: 20px 0;
 }
 
 .bar {
+    width: 100%;
+    height: 18px;
+    background: #222;
+    border: 1px solid red;
+    margin-top: 25px;
+}
+
+.progress {
     width: 0%;
     height: 100%;
     background: red;
-    box-shadow: 0 0 15px red;
-    transition: width 0.2s;
+    transition: width 8s linear;
 }
 
-.status {
-    color: #ff5555;
-    margin: 20px;
-}
-
-.logs {
-    color: #ff5555;
-    text-align: right;
-    line-height: 2;
-    font-size: 13px;
-}
-
-.note {
-    color: #888;
+.small {
+    color: #777;
     font-size: 11px;
-    margin-top: 25px;
+    margin-top: 35px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- صفحه ورود EDEN -->
-
-<div class="page" id="welcomePage">
-
-    <h1 class="logo">EDEN</h1>
-
-    <p class="welcome">
-        به دنیای EDEN خوش آمدید
-    </p>
-
-    <button onclick="start()">
-        برای ادامه کلیک کنید
-    </button>
-
+<div class="container" id="welcome">
+    <h1>به دنیای EDEN خوش آمدید</h1>
+    <p>برای ورود آماده شوید...</p>
+    <button onclick="start()">برای ادامه کلیک کنید</button>
 </div>
 
+<div class="container" id="warning">
+    <div class="alert">⚠ شما در حال HACK شدن هستید! ⚠</div>
 
-<!-- صفحه هشدار نمایشی -->
-
-<div class="page" id="alertPage">
-
-    <div class="box">
-
-        <h1 class="warning">
-            ⚠ هشدار امنیتی ⚠
-        </h1>
-
-        <h2>شما در حال مشاهده یک هشدار امنیتی هستید</h2>
-
-        <p class="status" id="status">
-            آماده‌سازی نمایش...
-        </p>
-
-        <div class="progress">
-            <div class="bar" id="bar"></div>
-        </div>
-
-        <h3 id="percent">0%</h3>
-
-        <div class="logs" id="logs"></div>
-
-        <p class="note">
-            شبکه امنیتی موساد
-        </p>
-
+    <div class="message" id="message">
+        هشدار امنیتی: فعالیت مشکوک شناسایی شد...
     </div>
 
+    <div class="bar">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <p id="percent">0%</p>
+
+    <div class="small">
+        شبیه‌سازی نمایشی؛ هیچ دستگاه یا اطلاعاتی مورد دسترسی قرار نمی‌گیرد.
+    </div>
 </div>
 
-
 <script>
+function start() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("warning").style.display = "block";
 
-async function start() {
+    // بوق ممتد ۳ ثانیه‌ای
+    const audio = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
 
-    document.getElementById("welcomePage").style.display = "none";
-    document.getElementById("alertPage").style.display = "flex";
+    oscillator.type = "sawtooth";
+    oscillator.frequency.value = 1000;
+    volume.gain.value = 0.12;
 
-    const audioContext = new (
-        window.AudioContext || window.webkitAudioContext
-    )();
+    oscillator.connect(volume);
+    volume.connect(audio.destination);
 
-    await audioContext.resume();
+    oscillator.start();
 
-    function beep() {
+    setTimeout(() => {
+        oscillator.stop();
+        audio.close();
+    }, 3000);
 
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
+    // نوار پیشرفت
+    setTimeout(() => {
+        document.getElementById("progress").style.width = "100%";
+    }, 200);
 
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
+    // نمایش درصد
+    let number = 0;
+    const counter = setInterval(() => {
+        number++;
+        document.getElementById("percent").innerText = number + "%";
 
-        oscillator.type = "sawtooth";
-        oscillator.frequency.value = 1000;
+        if (number >= 100) {
+            clearInterval(counter);
+        }
+    }, 80);
 
-        gain.gain.setValueAtTime(0.15, audioContext.currentTime);
-
-        oscillator.start();
-        oscillator.stop(audioContext.currentTime + 0.7);
-    }
-
-    beep();
-
-    let progress = 0;
-
+    // پیام‌های مرحله‌ای
     const messages = [
-        "بررسی وضعیت امنیتی...",
-        "تحلیل اتصالات...",
-        "بررسی فایل‌های شبیه‌سازی‌شده...",
-        "در حال تکمیل بررسی...",
-        "نمایش با موفقیت به پایان رسید."
+        "هشدار امنیتی: فعالیت مشکوک شناسایی شد...",
+        "در حال بررسی اتصال...",
+        "در حال اسکن سیستم...",
+        "در حال بررسی اطلاعات...",
+        "فرآیند شبیه‌سازی تکمیل شد."
     ];
 
-    const timer = setInterval(function() {
+    let index = 0;
 
-        progress++;
-
-        document.getElementById("bar").style.width = progress + "%";
-        document.getElementById("percent").innerText = progress + "%";
-
-        if (progress % 20 === 0) {
-
-            const index = progress / 20 - 1;
-
-            document.getElementById("status").innerText =
-                messages[index];
-
-            document.getElementById("logs").innerHTML +=
-                "> " + messages[index] + "<br>";
+    setInterval(() => {
+        if (index < messages.length) {
+            document.getElementById("message").innerText = messages[index];
+            index++;
         }
-
-        if (progress >= 100) {
-            clearInterval(timer);
-            audioContext.close();
-        }
-
-    }, 100);
-
+    }, 2000);
 }
-
 </script>
 
 </body>
